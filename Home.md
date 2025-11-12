@@ -8,10 +8,13 @@ Hier findest du Dokumentationen, Beispiele, Latex-Code und Verweise auf den Repo
 ## Inhaltsverzeichnis
 
 - [[Einführung]]
-- [[Algorithmus-Sammlung]]
-- [[Latex Beispiele]]
-- [[Quellcode Hinweise]]
-- [Skripte und Dateien im Repository](https://github.com/n1c0d1ng/Mathematical-Algorithms/tree/main/scripts)
+- [[Gradientenverfahren]]
+- [[Diskretisierung von Differentialgleichungen]]
+- [[Parameterschätzung nichtlinearer Systeme]]
+- [[Monte Carlo Methoden]]
+- [[Numerik stochastischer Prozesse]]
+
+- [Skripte und Dateien im Repository](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/tree/main/scripts)
 
 ---
 
@@ -39,8 +42,8 @@ Für mehr mathematische Darstellungen:
 
 ## Mitmachen & Hinweise
 
-Beiträge sind willkommen!  
-Bitte mache Änderungen immer über einen Pull Request.
+Weitere interessante Dinge aus meiner Arbeit über Reinforcement Learning und optimale Steuerung werde ich irgendwann noch ergänzen.
+Beiträge sind immer gerne willkommen!  
 
 ---
 
