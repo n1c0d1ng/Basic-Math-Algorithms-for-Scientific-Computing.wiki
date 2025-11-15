@@ -9,8 +9,7 @@ Hier findest du Dokumentationen, Beispiele, Latex-Code und Verweise auf den Repo
 
 - [[Einführung]]
 - [[Gradientenverfahren]]
-- [[Diskretisierung von Differentialgleichungen]]
-- [[Parameterschätzung nichtlinearer Systeme]]
+- [[Newton Verfahren]]
 - [[Monte Carlo Methoden]]
 - [[Numerik stochastischer Prozesse]]
 
@@ -18,20 +17,6 @@ Hier findest du Dokumentationen, Beispiele, Latex-Code und Verweise auf den Repo
 
 ---
 
-## Hinweise zu Latex
-
-Du kannst Latex-Code wie folgt einfügen:
-```latex
-\begin{align}
-a^2 + b^2 = c^2
-\end{align}
-```
-
-Für mehr mathematische Darstellungen:  
-- Nutze entweder Inline-Bilder oder Markdown-Code-Blöcke.
-- Für umfangreiche Formeln nutze externe Tools oder GitHub Pages.
-
----
 
 ## Links zu wichtigen Dateien
 
