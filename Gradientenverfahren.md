@@ -326,3 +326,7 @@ $$
 {\color{blue}x_0 = 0.86, r = 0.568, K= 9.46} &\Rightarrow L = {\color{blue}19.69}
 \end{align*}
 $$
+
+Die Dateien finden sich direkt im [Ordner Optimization](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/tree/main/Optimization)
+
+
