@@ -8,10 +8,19 @@ Hier findest du Dokumentationen, Beispiele, Latex-Code und Verweise auf den Repo
 ## Inhaltsverzeichnis
 
 - [[Einführung]]
+  Kurze Übersicht über die Grundlagen und Motivation.
+
 - [[Gradientenverfahren]]
+  Enthält Beispiele zu Steepest Descent und Least Squares.
+
 - [[Newton Verfahren]]
+  Mit Code‑Snippets und theoretischem Hintergrund.
+
 - [[Monte Carlo Methoden]]
+  Anwendungen zur Integration und π‑Approximation.
+
 - [[Numerik stochastischer Prozesse]]
+  SDE‑Simulationen und Beispiele.
 
 ---
 
