@@ -305,7 +305,12 @@ $$
 S_milstein = np.zeros(N+1)
 S_milstein[0] = S0
 for i in range(N):
-    S_milstein[i+1] = (S_milstein[i] + mu * S_milstein[i] * dt + sigma * S_milstein[i] * dW[i]+ (1/2) * sigma *  S_milstein[i] * sigma * (dW[i]**2 - dt))
+    S_milstein[i+1] = (
+        S_milstein[i]
+        + mu * S_milstein[i] * dt
+        + sigma * S_milstein[i] * dW[i]
+        + (1/2) * sigma *  S_milstein[i] * sigma * (dW[i]**2 - dt)
+    )
 ```
 
 
