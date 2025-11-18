@@ -1,10 +1,10 @@
 # Inhaltsverzeichnis
 
-- [Gradientenverfahren](#gradientenverfahren)
+- [Mathematische Formulierung](#mathematische-formulierung)
 - [Least Squares](#least-squares)
-- [Numerische Beispiele](#num-ex)
+- [Numerische Beispiele](#numerische-beispiele)
 
-# Gradientenverfahren
+# Mathematische Formulierung
 Wir formulieren das Abstiegsverfahren
 
 $$
@@ -294,7 +294,7 @@ for i in range(MAX_ITER):
 ```
 [Zum Ordner](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/tree/main/Optimization)
 
-# Numerische Beispiel
+# Numerische Beispiele
 
 Wir nutzen die verrauschten Testdaten und den Startvektor ${\color{orange}x_0 = 2.0, r=2.0, K=15.0}$. 
 Wir sehen wie stark die Lösungsfunktion mit diesen Parametern von den Datenpunkten abweicht. Das Gradientenverfahren mittels der analytischen Lösung und der Sensitivitäten sehen wir im zweiten Plot. Das Gradientenverfahren mittels der analytischen Funktion ist hier sehr viel instabiler trotz der analytischen Lösung der ODE. 
