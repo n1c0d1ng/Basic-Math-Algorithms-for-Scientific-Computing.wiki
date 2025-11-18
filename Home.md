@@ -16,6 +16,14 @@ Hier findest du Dokumentationen, Beispiele und Verweise auf den Repository-Inhal
   4. Simulation von stochastischen Prozessen
   5. Lösung von SODEs und Parameterschätzung 
 
+- [[Algorithmische lineare Algebra]]
+
+   Enthält Beispiele zu LR, Gram Schmidt und Co.
+
+- [[Numerik von ODEs]]
+
+  Theoreir und Runge-Kutta.
+
 - [[Gradientenverfahren]]
 
   Enthält Beispiele zu Steepest Descent und Least Squares.
