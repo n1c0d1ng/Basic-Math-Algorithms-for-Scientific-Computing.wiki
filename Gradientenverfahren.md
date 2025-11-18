@@ -19,10 +19,35 @@ $$
 
 Ein Template um das Gradientenvefahren an konkreten Funktionen auszuprobieren ist zu finden in [Gradientenverfahren.py](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/blob/main/Optimization/Gradientenverfahren.py)
 
+## Erste Implementierung
+Für allgemeine mathematische Probleme implementieren wir unser Verfahren mittels
+```python
+def steepestdescent(x,f,gradf):
+    d = (-1)*gradf(x)
+    N = 0
+    x_min = x 
+    while (norm(d) > EPSILON):
+        d = (-1)*gradf(x_min)
+        sigma = armijo(x_min,d,f,gradf) 
+        x_min = x_min + sigma*d
+        N = N+ 1
+        if N > MAXIT:
+            break
+```
+
+und nutzen die Schrittweitensteuerung mittels
+```python
+def armijo(x,d,f,gradf):
+    sigma = 1.0 
+    phi = GAMMA*gradf(x).dot(d)
+    while (f((x+sigma*d)) > f(x)+ sigma*phi):
+        sigma = BETA*sigma
+    return sigma
+```
 
 # Least Squares
 
-Testumgebung sei die logistischen Gleichung 
+Wir betrachten nun die Anwendung als Parameterschätzung. Als Testumgebung sei die logistischen Gleichung 
 
 $$
 \frac{dx}{dt} = f(x(t)) = r \cdot x(t) \cdot \left(1 - \frac{K}{x(t)} \right), \quad x(0) = x_0
