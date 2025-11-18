@@ -200,10 +200,236 @@ $$
 
 # Simulation von SDEs
 
+Wir bezeichnen im Folgenden $\Delta W_i := W_{t_{i+1}}-W_{t_i} \sim \mathsf{N}(0, \Delta t)$ und $\Delta t := t_{i+1}- t_i$ und wollen die SDE diskretisieren
+
+$$
+dX_t = \mu(t,X_t) dt + \sigma(t,X_t) dW_t
+$$
+
 ## Euler-Maruyama-Verfahren
+
+$$
+X_{t_{i+1}} = X_{t_i} + \mu_i \cdot \Delta t + \sigma_i \cdot \Delta W_i
+$$
+
+### Beweis
+
+Anwendung der Taylorentwicklung auf $\sigma(t,X_t)$ liefert
+
+$$
+\begin{align*}
+\int_{t_i}^{t_{i+1}} \sigma(t,X_t) \dW_t
+&= \int_{t_i}^{t_{i+1}} \sigma(t_i,X_{t_i}) + \sigma_t \Delta t + \sigma_x \Delta x \dW_t \\
+&= 
+ \int_{t_i}^{t_{i+1}} \sigma(t_i,X_{t_i}) + \sigma_t (t-t_i) \dW_t
+ +
+  \sigma_x  \int_{t_i}^{t_{i+1}} X_{t} - X_{t_{i}} \dW_t \\
+&= \sigma(t_i,X_{t_i}) \Delta W_i + \sigma_t \int_{t_i}^{t_{i+1}} (t-t_i) \dW_t + \sigma_x  \int_{t_i}^{t_{i+1}} X_{t} - X_{t_{i}} \dW_t
+\end{align*}
+$$
+
+Weiter gilt für $X_t - X_{t_i}$:
+
+$$
+\begin{align*}
+X_t - X_{t_i} \approx \mu(t_i, X_{t_i})(t - t_i) + \sigma(t_i, X_{t_i})(W_t - W_{t_i})
+\end{align*}
+$$
+
+```python
+import numpy as np
+# Parameter
+mu, sigma, S0, T, N = 0.5, 1.0, 1.0, 1.0, 10
+dt = T / N
+t = np.linspace(0, T, N+1)
+Z = np.random.normal(0, 1, N)
+dW = np.sqrt(dt) * Z
+
+# Euler-Maruyama-Verfahren
+S_euler = np.zeros(N+1)
+S_euler[0] = S0
+for i in range(1, N+1):
+    S_euler[i] = S_euler[i-1] + mu * S_euler[i-1] * dt + sigma * S_euler[i-1] * dW[i-1]
+```
 
 ## Milstein-Verfahren
 
+$$
+X_{t_{i+1}} 
+= X_{t_i} + \mu_i \cdot \Delta t + \sigma_i \cdot \Delta W_i + {\color{red}\frac{1}{2} \sigma_i \cdot \partial_x \sigma_i \cdot \left((\Delta W_i)^2 - \Delta t \right)} 
+$$
+
+Für das Itō-Integral gilt:
+
+$$
+\begin{align*}
+\int_{t_i}^{t_{i+1}} (W_t - W_{t_i}) \, dW_t 
+&= \int_{t_i}^{t_{i+1}} W_t  \dW_t - W_{t_i} \int_{t_i}^{t_{i+1}} 1 \dW_t \\
+&= \frac{1}{2} \left[W_{t_{i+1}}^2 - W_{t_i}^2 + t_{i+1} - t_i \right] - W_{t_i} \cdot (W_{t_{i+1}} - W_{t_i}) \\
+&= \frac{1}{2} \left(\underbrace{ W_{t_{i+1}}^2 - 2 W_{t_i} \cdot W_{t_{i+1}} + W_{t_i}^2}_{(W_{t_{i+1}}^2 -  W_{t_i})^2 = (\Delta W_i)^2} \right) + \frac{1}{2} \cdot \left(\underbrace{t_{i+1} - t_i}_{\Delta t} \right) 
+\end{align*}
+$$
+
+Anwendung der Itō-Formel auf $f(W_t) = W_t^2$ liefert 
+
+$$
+\begin{align*}
+\mathrm{d}f(W_t) 
+=& 
+f'(W_t) \dW_t + \frac{1}{2} \underbrace{f''(W_t)}_{= 2} \underbrace{(\dW_t)^2}_{= \dt}  \Rightarrow W_t^2 = \int_0^t 2W_s \dW_s + \underbrace{\int_0^t 1 \ds}_{t} \\
+\Rightarrow 
+\int_a^b W_t \dW_t &= \frac{1}{2} W_b^2 - \frac{b}{2} - \frac{1}{2} W_a^2 + \frac{a}{2}
+= \frac{1}{2} \left[W_b^2 - W_a^2 + a -b \right]
+\end{align*}
+$$
+
+Für den deterministischen Integranden gilt mit \ref{Ito_Isometrie}:
+
+$$
+\begin{align*}
+\orange{Y_i} := \int_{t_i}^{t_{i+1}} (t - t_i) \dW_t \sim \mathcal{N}\left(0, \frac{1}{3} \Delta t^3 \right)
+\end{align*}
+$$
+
+Wir erhalten somit
+
+$$
+\begin{align*}
+\int_{t_i}^{t_{i+1}} \sigma(t,X_t) \dW_t 
+&= \sigma_i \Delta W_i + \sigma_t  \cdot \orange{Y_i} + \frac{\partial \sigma_i}{\partial x} \cdot \left[ \mu_i \cdot \orange{Y_i}  + \sigma_i \frac{1}{2}((\Delta W_i)^2 - \Delta t) \right] \\
+&\approx \sigma_i \Delta W_i + \rot{\frac{\partial \sigma_i}{\partial x} \cdot \sigma_i \frac{1}{2}((\Delta W_i)^2 - \Delta t)}, \quad (\Delta t \to 0)
+\end{align*}
+$$
+
+```python
+S_milstein = np.zeros(N+1)
+S_milstein[0] = S0
+for i in range(N):
+    S_milstein[i+1] = (S_milstein[i] + mu * S_milstein[i] * dt + sigma * S_milstein[i] * dW[i]+ (1/2) * sigma *  S_milstein[i] * sigma * (dW[i]**2 - dt))
+```
+
+
 ## Beispiel: Black Scholes Modell
 
+Ein Aktienkurs $S_t$ folge der SDE:
+
+$$
+dS_t = r S_t dt + \sigma S_t dW_t, \quad S_0 = s_0
+$$
+
+Wir betrachten die Funktion $V(S,t)$, die den Preis einer europäischen Call-Option mit
+Auszahlung $g(S_T)$ zum Zeitpunkt $T$ darstellt. 
+
+$$
+V(S,t) = \mathsf{E}\left[ e^{-r(T-t)} g(S_T) \mid S_t = S \right] = \mathsf{E}\left[ e^{-r(T-t)} \cdot \max(S_T -K, 0) \mid S_t = S \right]
+$$
+
+```python
+import numpy as np
+# M: Diskretisierungspunkte, N: Anzahl simulierter Pfade
+
+def mc_call(S0, K, r, sigma, T, N=1e5):
+    Z = np.random.normal(0, 1,int(N)) 
+    ST = S0 * np.exp((r - 0.5*sigma**2)*T + sigma*np.sqrt(T)*Z)
+    payoff = np.exp(-r*T) * np.maximum(ST - K, 0)
+    return payoff.mean()
+
+def mc_call_euler(S0, r, K, sigma, T, N=1e5, M=252):
+    dt = T / int(M)
+    S = np.zeros(M+1)
+    payoff = np.zeros(int(N))
+    S[0] = S0
+    Z = np.random.normal(0, 1, (int(N), int(M))) 
+    for i in range(int(N)): # für jeden Pfad
+        for j in range(1, int(M)+1): # für jeden Zeitschritt
+            S[j] = S[j-1] + r * S[j-1] * dt + sigma * S[j-1] * np.sqrt(dt) * Z[i,j-1]
+        payoff[i] = np.exp(-r*T) * np.maximum(S[M] - K, 0)
+    return payoff.mean()
+
+# Beispiel:
+preis = mc_call(S0=100, K=100, r=0.03, sigma=0.2, T=1.0, N=1e5)
+print(f"Preis mittels expliziter Formel  ={preis:.4f}")
+
+# Beispiel:
+preis = mc_call_euler(S0=100, K=100, r=0.03, sigma=0.2, T=1.0, N=1e4)
+print(f"Preis mittels Euler-Maruyama  ={preis:.4f}")
+```
+
 # Parameterschätzung bei SDEs
+
+Wir betrachten die diskretisierte SDE $X_{i+1} = X_i - \lambda (X_i - \mu)\Delta t + \sigma \sqrt{\Delta t} \cdot \varepsilon_i$
+mit $\varepsilon_i \sim \mathcal{N}(0,1)$
+
+
+* Berechne die Inkremente $\Delta X_i$
+
+* Gleichungen aufstellen
+
+$$
+Y_i := \frac{\Delta X_i}{\Delta t} = \underbrace{ -\lambda X_i + \lambda \mu}_{a \cdot X_i + b} + \underbrace{\frac{\sigma}{\sqrt{\Delta t}} \epsilon_i}_{\textsf{Fehler}}
+$$
+
+* Minimierung des quadratischen Fehlers
+
+$$
+\min_{a,b} \sum_{i=1}^n \left(Y_i - a X_i - b \right)^2 \Rightarrow  \mathbf{A}^T \mathbf{A} \begin{pmatrix} a \\ b \end{pmatrix} = \mathbf{A}^T \mathbf{Y} \quad 
+\textbf{A} = 
+\begin{pmatrix}
+X_1 & 1 \\
+X_2 & 1 \\
+\vdots & \vdots \\
+X_n & 1
+\end{pmatrix}
+\quad
+\textbf{Y} =
+\begin{pmatrix}
+Y_1 \\
+Y_2 \\
+\vdots \\
+Y_n
+\end{pmatrix}
+$$
+
+* Wir erhalten somit
+
+$$
+\lambda = -a \quad \mu = \frac{b}{\lambda}
+$$
+
+```python
+import numpy as np
+
+# Parameter des OU-Prozesses
+lambda_true = 1.5
+mu_true = 2.0
+sigma_true = 0.5
+x0 = 1.5
+dt = 0.01
+n = 10000
+
+# Simulation von dX = -lambda (X - mu) dt + sigma dW
+np.random.seed(42)
+X = np.zeros(n)
+X[0] = x0
+for i in range(1, n):
+    drift = -lambda_true * (X[i-1] - mu_true) * dt
+    diffusion = sigma_true * np.sqrt(dt) * np.random.randn()
+    X[i] = X[i-1] + drift + diffusion
+
+# X[1:] = [x1 x2 .. x(n-1)] x[:-1] = [x0 x1 .. xn]
+dX = X[1:] - X[:-1]
+Y = dX / dt     # Eine Komponente weniger als X
+X_reg = X[:-1]  #Länge passt zu Y
+A = np.column_stack([X_reg, np.ones_like(X_reg)]) # A= (x 1)
+# Lösen des Normalengleichungssystems
+a, b = np.linalg.solve(A.T @ A, A.T @ Y)  
+
+# Rückrechnung der OU-Parameter
+lambda_hat = -a
+mu_hat = b / lambda_hat
+
+# Ausgabe
+print(f"Geschätzte Parameter:")
+print(f"λ ≈ {lambda_hat:.4f}")
+print(f"μ ≈ {mu_hat:.4f}")
+```
