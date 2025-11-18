@@ -1,9 +1,28 @@
 # Inhaltsverzeichnis
 
-- [Mathematische Formulierung](#mathematische-formulierung)
-- [Numerische Beispiele](#numerische-beispiele)
+- [Grundlagen](#grundlagen)
+- [Gaußsches Eliminationsverfahren](#gaußsches-eliminationsverfahren)
+- [Iterative Lösungsverfahren](#iterative-lösungsverfahren)
+- [QR Algorithmus](#QR-Algorithmus)
+- [Eigenwertproblem](#eigenwertproblem)
 
-# Mathematische Formulierung
+# Grundlagen
 
+# Gaußsches Eliminationsverfahren
 
-# Numerische Beispiele
+# Iterative Lösungsverfahren
+
+##  Jacobi Verfahren
+
+##  Gauß-Seidel Verfahren
+
+# QR Algorithmus
+
+## LR-Zerlegung
+
+# Eigenwertproblem
+
+## Potenzmethode
+
+## QR-Iteration
+
