@@ -17,6 +17,9 @@ $$
 f(x_k - \alpha_j \nabla f(x_k)) \le f(x_k) - c\,\alpha_j\,\lVert \nabla f(x_k)\rVert
 $$
 
+Ein Template um das Gradientenvefahren an konkreten Funktionen auszuprobieren ist zu finden in [Gradientenverfahren.py](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/blob/main/Optimization/Gradientenverfahren.py)
+
+
 # Least Squares
 
 Testumgebung sei die logistischen Gleichung 
