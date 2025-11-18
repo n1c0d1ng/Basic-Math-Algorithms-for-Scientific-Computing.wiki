@@ -99,7 +99,7 @@ $$
 
 # Spezielle SDEs
 
-## Geometrische Brownsche Bewegung
+## Geometrische Prozesse
 
 Sei $X_t$ definiert durch
 
@@ -118,72 +118,85 @@ X_{t} = x_{0} \cdot \exp
 \left[ X_{t} \right] =  x_0 \exp\left(\int_0^t a(s) ds \right)
 $$
 
-Teilen der SDE durch $X_t$ liefert:
+### Beweis
+
+Wir setzen $f(x):= \log(x)$, dann gilt
 
 $$
-\int \frac{dX_{t}}{X_t} = \int a(t) dt + \int b(t) dW_t \quad \log(X_t) \neq \int \frac{dX_{t}}{X_t}
+f_t = 0, \quad f_x = \frac{1}{x} , \quad f_{xx} = -\frac{1}{x^2}
 $$
 
-Anwendung der Itō Formel auf $f(x = X_t) = \log(X_t)$ liefert:
+Die Ito-Formel liefert: $df = (f_t + \mu \cdot f_x + \frac{1}{2} \sigma^2 f_{xx}) dt + f_x \sigma dW_t$ mit $\mu = a(t) \cdot X_{t}$ und $\sigma = b(t) \cdot X_{t}$
 
 $$
 \begin{align*}
-d \log(X_t) 
-&= 
-        \left[ 
-            \underbrace{
-                \mu(t,X_t)
-            }_{
-                a(t) X(t)
-            } \cdot 
-            \underbrace{
-                f'(X_t)}_{X_t^{-1}
-            } + \frac{1}{2} 
-            \underbrace{
-                \sigma(t,X_t)^2
-            }_{
-                b(t)X(t)
-            }
-        \cdot 
-        \underbrace{
-            f''(X_t)
-            }_{- X_t^{-2}} 
-        \right] dt
-+
-        \underbrace{
-            \sigma(t,X_t)
-            }_{b(t)X_t} \cdot 
-        \underbrace{
-            f'(X_t)
-            }_{X_t^{-1}} dW_t 
-            \\
-        \mathrm{d} \log(X_t)  &= 
-        \left[ 
-            a(t) - \frac{1}{2} b(t)^2 
-        \right] dt + b(t) dW_t 
-\\
-\Rightarrow 
-        \log(X_t) &= \log(x_0) + \int_0^t a(s) - \frac{1}{2} b(s)^2 ds + \int_0^t b(s) dW_s
+df(t,X_t) 
+&= f_{t} + {\color{green}\mu}(t,X_t)  f_{x}  dt  + {\color{red}\sigma}(t,W_t) f_{x} \mathrm{d}W_{t} \\
+d \log(X_t)
+&=
+\left[{\color{green}a(t) X(t)} \cdot \frac{1}{X_t} + \frac{1}{2} ({\color{red}b(t)X(t)})^2 \cdot \left(- \frac{1}{X_t^2} \right) \right] dt + {\color{red}b(t)X(t)} \cdot \frac{1}{X_t} dW_t \\
+\mathrm{d}\log(X_t) &= \left[ a(t) - \frac{1}{2} b(t)^2 \right] dt + b(t) dW_t \\
+\log(X_t) &= \log(x_0) + \int_0^t a(s) - \frac{1}{2} b(s)^2 ds + \int_0^t b(s) dW_s \\
+\Rightarrow X_t &= x_0 \cdot \exp\left[ \int_0^t a(s) - \frac{1}{2} b(s)^2 ds \right] \cdot \left[ \int_0^t b(s) dW_s \right]
 \end{align*}
 $$
 
-
-Anwendung der Exponentialfunktion liefert die behauptete Formel. Weiter gilt mit $m(t):= \mathsf{E}\left[X_{t}\right]$
+Wir setzen $m(t):= \mathsf{E}\left[X_{t}\right]$ und schreiben die SDE in er Integraldarstellung und bilden den Erwartungswert:
 
 $$
-\mathsf{E}\left[X_{t}\right] = \int_0^t a(s) \cdot \mathsf{E}\left[X_{s}\right] ds 
+X_t = x_0 + \int_0^t a(s) \cdot X_{s} ds + \int_0^t b(s) \cdot X_{s} dW_s 
+\Rightarrow
+\mathsf{E}\left[X_{t}\right] = x_0 + \int_0^t a(s) \cdot \mathsf{E}\left[X_{s}\right] ds 
 + 
 \mathsf{E}\left[ \int_0^t b(s) \cdot X_{s} dW_s \right]
-\Rightarrow 
-m'(t) = a(t) m(t) 
-\quad \mathsf{E}\left[ \int_0^t b(s) \cdot X_{s} dW_s \right] = 0
 $$
 
-Die Lösung der linearen ODE ist gegeben durch $m(t) = m(0)e^{\int_0^t a(s) ds}$.
+Ableiten nach $t$ liefert mit $\mathsf{E}\left[ \int_0^t b(s) \cdot X_{s} dW_s \right] = 0$ aufgrund der Ito-Isomtrie die Formel für die Erwartungswertfunktion:
 
-## Lineare Prozess
+$$
+m'(t) = a(t) m(t) 
+\Rightarrow
+m(t) = m(0) \cdot \exp\left[\int_0^t a(s) ds \right]
+$$
 
-## Geometrische Prozesse
+
+## Lineare Prozesse
+
+Sei $X_t$ ein Prozess gegeben durch die SDE:
+
+$$
+d X_t = {\color{blue}\alpha}(t) \cdot X_t + {\color{orange}\beta}(t) + {\color{red}\sigma}(t,W_t) dW_t , \quad X_0 = x_0
+$$
+
+Dann gilt die Formel:
+
+$$
+\begin{align*}
+X_{t} 
+= x_{0} e^{A(t)} + e^{A(t)} \cdot \left[ \int_{0}^{t} e^{-A(s)} {\color{orange}\beta}(s) ds +  \int_{0}^{t} e^{-A(s)} \cdot \{\color{red}\sigma}(s,W_s) \mathrm{d}W_{s} \right]
+\quad 
+A(t)=\int_{0}^{t} {\color{blue}\alpha}(s) ds
+\end{align*}
+$$
+
+### Beweis
+
+Wir setzen $f(t,x):=x \cdot e^{-A(t)}$, dann gilt:
+
+$$
+f_t = -f(t,x) \alpha(t), \quad f_x = e^{-A(t)}, \quad f_{xx}=0
+$$
+
+Die Ito-Formel liefert: $df = (f_t + \mu \cdot f_x + \frac{1}{2} \sigma^2 f_{xx}) dt + f_x \sigma dW_t$ mit $\mu = \alpha \cdot X + \beta$:
+
+$$
+\begin{align*}
+df(t,X_t) 
+&= f_{t} + {\color{green}\mu}(t,X_t)  f_{x}  dt  + {\color{red}\sigma}(t,W_t) f_{x} \mathrm{d}W_{t} \\
+X_t e^{-A(t)} 
+&= x_0 + \int_{0}^{t}  \underbrace{-X_s  e^{-A(s)} \alpha(s)}_{= f_t} +  {\color{green}\alpha(s) X_s} e^{-A(s)} + {\color{green}\beta(s)}  e^{-A(s)}  ds  + \int_{0}^{t} {\color{red}\sigma}(s,W_s) e^{-A(s)} \mathrm{d}W_{s}
+\end{align*}
+$$
 
 # Simulation von SDEs
 
