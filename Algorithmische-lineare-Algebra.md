@@ -24,7 +24,7 @@ Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$
 
 für alle $\textbf{v},\textbf{w},\textbf{z} \in V$ und alle $a,b \in \mathbb{R}$ gilt.
 
-### Vektorraum $\mathbb{R}^n$
+### Euklidischer Vektorraum$
 
 Seien $\vec{v}, \vec{u} \in \mathbb{R}^{n}$, so identifizieren wir diese Elemente durch ein Tupel von Elementen aus $\mathbb{R}$
 
