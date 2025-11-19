@@ -10,13 +10,13 @@
 
 Die Menge der Vektoren $V$ zusammen mit der Verknüpfung $+$ und $\cdot$ über dem Körper $\mathbb{R}$ bildet einen Vektorraum, falls 
 
-> Axiome der Vektoraddition $+:V \times V \to V$
+Axiome der Vektoraddition $+:V \times V \to V$
  * Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
  * Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
  * Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
  * Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
 
-> Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$
+Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$
  * Distributivität für Skalare $(a+b) \cdot \textbf{v} = a \cdot \textbf{v}+ b \cdot \textbf{v}$
  * Distributivität für Vektoren $a \cdot (\textbf{v}+\textbf{w}) = a \cdot \textbf{v} + a \cdot \textbf{w}$ 
  * Assoziavgesetz für Skalare  $(a \cdot b) \cdot \textbf{v} = a \cdot (b \cdot \textbf{v})$
