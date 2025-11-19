@@ -1,14 +1,186 @@
 # Inhaltsverzeichnis
 
 - [Grundlagen](#grundlagen)
-- [Gaußsches Eliminationsverfahren](#gaußsches-eliminationsverfahren)
+- [Matrizen und lineare Gleichungssysteme](#matrizen-und-lineare-gleichungssysteme)
 - [Iterative Lösungsverfahren](#iterative-lösungsverfahren)
 - [QR Algorithmus](#QR-Algorithmus)
 - [Eigenwertproblem](#eigenwertproblem)
 
 # Grundlagen
 
-# Gaußsches Eliminationsverfahren
+## Vektorraum
+
+Die Menge der Vektoren $V$ zusammen mit der Verknüpfung $+$ und $\cdot$ über dem Körper $\mathbb{R}$ bildet einen Vektorraum, falls 
+
+### Axiome der Vektoraddition $+:V \times V \to V$ gilt 
+* Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
+* Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
+* Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
+* Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
+
+### Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$ gilt
+* Distributivität für Skalare $(a+b) \cdot \textbf{v} = a \cdot \textbf{v}+ b \cdot \textbf{v}$
+* Distributivität für Vektoren $a \cdot (\textbf{v}+\textbf{w}) = a \cdot \textbf{v} + a \cdot \textbf{w}$ 
+* Assoziavgesetz für Skalare  $(a \cdot b) \cdot \textbf{v} = a \cdot (b \cdot \textbf{v})$
+* Existenz neutrales Element $1 \cdot \textbf{v} = \textbf{v}$
+
+für alle $\textbf{v},\textbf{w},\textbf{z} \in V$ und alle $a,b \in \mathbb{R}$ gilt.
+
+### Vektorraum $\mathbb{R}^n$
+
+Seien $\vec{v}, \vec{u} \in \mathbb{R}^{n}$, so identifizieren wir diese Elemente durch ein Tupel von Elementen aus $\mathbb{R}$
+
+$$
+\vec{u} = \begin{pmatrix} u_{1} & u_{2}  &\ldots  & u_{n} \end{pmatrix} \quad u_{i} \in \mathbb{R}.
+$$
+
+* Wir definieren die Addition $\vec{u}+ \vec{v} \in \mathbb{R}^{n}$ durch
+
+$$
+\vec{u} + \vec{v} = \begin{pmatrix} u_{1}+v_{1}  & u_{2} + v_{2}  & \ldots  &  u_{n} + v_{n} \end{pmatrix}
+$$
+
+* Wir definieren die skalare Multiplikation $s \cdot \vec{u}$ durch
+
+$$
+s \cdot \vec{u} = \begin{pmatrix} s \cdot u_{1} &  s \cdot u_{2}  &\ldots  & s \cdot u_{n} \end{pmatrix}
+$$
+
+### Untervektorraum
+$V$ ein Vektorraum, dann bezeichnen wir $U \subseteq V$ als Untervektorraum von $V$, falls folgende Eigenschaften erfüllt sind.
+
+* Sei $u \in U$ dann gilt $u \in V$
+* Für alle $u,v \in U$ gilt $u+v \in U$
+* Für jedes $u \in U$ und $p \in \mathbb{R}$ gilt $p \cdot u \in U$
+* Der Nullvektor ist in $U$ enthalten, $0_{V} \in U$
+
+Insbesondere ist $U$ damit auch ein Vektorraum.
+
+### Linearkombination
+
+Sei $V$ ein Vektorraum und $v_{1}, \ldots, v_{n} \in V$. 
+Weiter sind $\lambda_{1} , \ldots, \lambda_{n} \in \mathbb{R}$ dann bezeichnet 
+
+$$\sum_{i=1}^{n} \lambda_{i} \cdot \textbf{v}_{i} \in V$$
+
+eine Linearkombination der Vektoren $(v_i)_{i=1, \cdots , n}$. 
+Seien $U = \lbrace u_1 , \cdots , u_n \rbrace$ Vektoren in $V$, dann bezeichnen wir alle möglichen Linearkombinationen der Vektoren als deren Spann:
+
+$$
+\mathrm{span}(U) = \mathrm{span}\lbrace u_{1}, \ldots, u_{n} \rbrace = \left\lbrace \sum_{i=1}^{n} \lambda_{i} \cdot u_{i}, \quad \lambda_{i} \in \mathbb{R} \right\rbrace
+$$
+
+Falls jedes $\textbf{v} \in V$ im Spann von $U$ enthalten ist, so bezeichnen wir $U$ als Erzeugendensystem von $V$. 
+
+### Lineare Unabhängigkeit 
+Seien $v_{1} , \ldots, v_{n} \in V$ gegeben, dann nennen wir diese Vektoren linear unabhängig, falls
+
+$$
+0_{V} = \sum_{i=1}^{n} \lambda_{i} \cdot v_{i}  \Leftrightarrow \lambda_{i} = 0 \quad \forall i=1, \ldots, n.
+$$
+
+Falls dies nicht zutrifft, so bezeichnen wir die Vektoren als linear abhängig.
+
+### Basis des Vektorraums
+
+Sei $V$ ein Vektorraum und $U$ ein Erzeugendensystem von $V$. Weiter seien die Elemente von $U$ ${\color{red}\text{linear unabhängig}}$ dann nennen wir $U$ eine Basis von $V$.
+Die Darstellung jedes Elements $v \in V$ als Linearkombination der Vektoren aus $U$ ist damit eindeutig.
+
+## Lineare Abbildungen
+Seien $U,V$ zwei Vektorräume und $f:U \to V$ eine Abbildung mit der Eigenschaft
+
+$$
+f(\alpha \cdot x+ \beta \cdot y) = \alpha \cdot f(x) + \beta \cdot f(y) \quad \forall x,y \in U \quad \forall \alpha, \beta \in \mathbb{R}
+$$
+
+dann bezeichnen wir $f$ als linear.
+
+### Eigenschaften linearer Abbildungen
+
+Seien $U,V,W$ Vektorräume und $g:U \to V$ und $f: V \to W$ zwei lineare Abbildungen dann gilt
+
+* Nullelemente werden auf Nullelemente abgebildet: $f(0_{V}) = 0_{W}$ und $g(0_{U}) = 0_{V}$
+* Die Abbildung $f \circ g: U \to W$ mit $(f \circ g) (u) = f(g(u))$ ist linear.
+
+### Kern einer linearen Abbildung
+Sei $f:U \to V$ linear dann bezeichnen wir den Kern der Abbildung als $\textsf{Kern}(f) := \left\lbrace u \in U: f(u) = 0_{V} \right\rbrace$
+Es gilt $\textsf{Kern}(f) \subseteq U$ ist ein Untervektorraum von $U$.
+
+### Beweis
+Seien also $x,y \in \textsf{Kern}(f)$ und $\lambda_1 , \lambda_2 \in \mathbb{R}$ dann folgt mit der Linearität von $f$:
+
+$$
+f(\lambda_1 \cdot x + \lambda_2 \cdot y) = \lambda_1 \cdot f(x) + \lambda_2 \cdot f(y) =  \lambda_1 \cdot 0_{V} + \lambda_2 \cdot 0_{V} = 0_{V}
+\Rightarrow 
+\lambda_1 \cdot x + \lambda_2 \cdot y \in \textsf{Kern}(f)
+$$
+
+### Kriterium für Injektivität
+Die lineare Abbildung $f:U \to V$ ist genau dann injektiv, wenn $\textsf{Kern}(f) = 0_{V}$ gilt.
+
+### Beweis
+Wir müssen jeweils zwei Richtungen zeigen.
+* Sei $f$ injektiv und $f(0_{U}) = 0_{V}$, dann gilt für zwei Elemente $\vec{a}, \vec{b} \in \textsf{Kern}(f)$
+
+$$
+0_{V} = f(\vec{a}) = f(\vec{b}) \Rightarrow \vec{a} = \vec{b} \Rightarrow 0_{U} = \vec{a} = \vec{b}
+$$
+
+* Sei nun $\textsf{Kern}(f) = \{ 0_{U} \}$ und $\vec{a},\vec{b} \in V$ mit $f(\vec{a}) = f(\vec{b})$ gegeben, dann gilt
+
+$$
+f(\vec{a} -\vec{b}) = f(\vec{a}) - f(\vec{b}) = 0_{V} \Rightarrow \vec{a} - \vec{b} \in \textsf{Kern}(f) \Rightarrow \vec{a} = \vec{b}.
+$$
+
+Somit folgt schon, dass $f$ injektiv ist.
+
+### Bild einer linearen Abbildung
+Sei $f:U \to V$  linear dann bezeichnen wir das Bild der Abbildung als $\textsf{Im}(f) := \left\lbrace f(u) \in V: u \in U \right\rbrace$. Das Bild von $f$ ein Untervektorraum von $V$.
+
+### Beweis
+Seien $\vec{x},\vec{y} \in \textsf{Bild}(f)$, dann gibt es $\vec{u},\vec{v} \in U$ mit $f(\vec{u}) = \vec{x}$ und $f(\vec{v}) = \vec{y}$. Sei weiter $\lambda \in \mathbb{R}$, dann gilt 
+
+$$
+\lambda \cdot \vec{x} + \vec{y} = \lambda \cdot f(\vec{u}) + f(\vec{v}) =  f(\lambda \cdot \vec{u}) + f(\vec{v}) =f(\lambda \cdot \vec{u} + \vec{v}).
+$$
+
+Somit besitzt $\lambda \cdot \vec{x} + \vec{y}$ ein Urbild unter $f$ und liegt somit im Bild von $f$.
+
+### Kriterium für Surjektivität
+Sei $f:U \to V$ eine lineare Abbildung. Dann ist $f$ genau dann surjektiv, wenn die Dimension des Bildes von $f$ gleich der Dimension von $V$ ist
+
+$$
+f  \textsf{ ist surjektiv} \Leftrightarrow \dim(\textsf{Bild}(f)) = \dim(V)
+$$
+
+### Beweis
+Wir müssen wieder zwei Richtungen zeigen. 
+* Sei $f$ surjektiv, dann besitzt jedes $v \in V$ ein Urbild in $U$ 
+
+$$
+\textsf{Bild}(f)= \{ v \in V: \exists u \in U: f(u) = v \} = U
+$$
+
+da $f$ surjektiv ist, sind die Mengen und damit auch die Dimensionen gleich
+
+* Sei nun $\dim(\textsf{Bild}(f)) = \dim(V) = \rot{n}$, dann gibt es für jeden Vektor 
+
+$$
+f(u) = f \left( \sum_{i=1}^{\rot{n}} \lambda_{i} u_{i} \right) = \sum_{i=1}^{\rot{n}} \lambda_{i} f(u_{i}) = \sum_{i=1}^{\rot{n}} \lambda_{i} v_{i} = v
+$$
+
+Somit gibt es für jeden Vektor $v$ genau ein Urbild und $f$ ist surjektiv.
+
+### Dimensionsformel
+Sei $f:U \to V$ linear, dann gilt
+
+$$
+\dim(\textsf{Kern}(f)) + \dim(\textsf{Bild}(f)) = \dim(U).
+$$
+
+# Matrizen und lineare Gleichungssysteme
+
+## Gaußsches Eliminationsverfahren
 
 # Iterative Lösungsverfahren
 
