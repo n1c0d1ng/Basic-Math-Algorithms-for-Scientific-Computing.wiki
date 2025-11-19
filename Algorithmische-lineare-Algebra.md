@@ -10,13 +10,13 @@
 
 Die Menge der Vektoren $V$ zusammen mit der Verknüpfung $+$ und $\cdot$ über dem Körper $\mathbb{R}$ bildet einen Vektorraum, falls 
 
-* Axiome der Vektoraddition $+:V \times V \to V$ gilt 
- 1.  Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
- 2. Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
- 3. Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
- 4. Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
+> Axiome der Vektoraddition $+:V \times V \to V$
+ * Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
+ * Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
+ * Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
+ * Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
 
-### Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$ gilt
+> Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$
  * Distributivität für Skalare $(a+b) \cdot \textbf{v} = a \cdot \textbf{v}+ b \cdot \textbf{v}$
  * Distributivität für Vektoren $a \cdot (\textbf{v}+\textbf{w}) = a \cdot \textbf{v} + a \cdot \textbf{w}$ 
  * Assoziavgesetz für Skalare  $(a \cdot b) \cdot \textbf{v} = a \cdot (b \cdot \textbf{v})$
@@ -104,45 +104,32 @@ Seien $U,V,W$ Vektorräume und $g:U \to V$ und $f: V \to W$ zwei lineare Abbildu
 Sei $f:U \to V$ linear dann bezeichnen wir den Kern der Abbildung als $\textsf{Kern}(f) := \left\lbrace u \in U: f(u) = 0_{V} \right\rbrace$
 Es gilt $\textsf{Kern}(f) \subseteq U$ ist ein Untervektorraum von $U$.
 
-### Beweis
-Seien also $x,y \in \textsf{Kern}(f)$ und $\lambda_1 , \lambda_2 \in \mathbb{R}$ dann folgt mit der Linearität von $f$:
-
-$$
-f(\lambda_1 \cdot x + \lambda_2 \cdot y) = \lambda_1 \cdot f(x) + \lambda_2 \cdot f(y) =  \lambda_1 \cdot 0_{V} + \lambda_2 \cdot 0_{V} = 0_{V}
-\Rightarrow 
-\lambda_1 \cdot x + \lambda_2 \cdot y \in \textsf{Kern}(f)
-$$
+> Seien also $x,y \in \textsf{Kern}(f)$ und $\lambda_1 , \lambda_2 \in \mathbb{R}$ dann folgt mit der Linearität von $f$:
+> 
+> $$ f(\lambda_1 \cdot x + \lambda_2 \cdot y) = \lambda_1 \cdot f(x) + \lambda_2 \cdot f(y) =  \lambda_1 \cdot 0_{V} + \lambda_2 \cdot 0_{V} = 0_{V} \Rightarrow  \lambda_1 \cdot x + \lambda_2 \cdot y \in \textsf{Kern}(f) $$
 
 ### Kriterium für Injektivität
 Die lineare Abbildung $f:U \to V$ ist genau dann injektiv, wenn $\textsf{Kern}(f) = 0_{V}$ gilt.
 
-### Beweis
-Wir müssen jeweils zwei Richtungen zeigen.
-* Sei $f$ injektiv und $f(0_{U}) = 0_{V}$, dann gilt für zwei Elemente $\vec{a}, \vec{b} \in \textsf{Kern}(f)$
-
-$$
-0_{V} = f(\vec{a}) = f(\vec{b}) \Rightarrow \vec{a} = \vec{b} \Rightarrow 0_{U} = \vec{a} = \vec{b}
-$$
-
-* Sei nun $\textsf{Kern}(f) = \{ 0_{U} \}$ und $\vec{a},\vec{b} \in V$ mit $f(\vec{a}) = f(\vec{b})$ gegeben, dann gilt
-
-$$
-f(\vec{a} -\vec{b}) = f(\vec{a}) - f(\vec{b}) = 0_{V} \Rightarrow \vec{a} - \vec{b} \in \textsf{Kern}(f) \Rightarrow \vec{a} = \vec{b}.
-$$
-
-Somit folgt schon, dass $f$ injektiv ist.
+> Wir müssen jeweils zwei Richtungen zeigen.
+> * Sei $f$ injektiv und $f(0_{U}) = 0_{V}$, dann gilt für zwei Elemente $\vec{a}, \vec{b} \in \textsf{Kern}(f)$
+> 
+> $$ 0_{V} = f(\vec{a}) = f(\vec{b}) \Rightarrow \vec{a} = \vec{b} \Rightarrow 0_{U} = \vec{a} = \vec{b} $$
+> 
+> * Sei nun $\textsf{Kern}(f) = \{ 0_{U} \}$ und $\vec{a},\vec{b} \in V$ mit $f(\vec{a}) = f(\vec{b})$ gegeben, dann gilt
+> 
+> $$ f(\vec{a} -\vec{b}) = f(\vec{a}) - f(\vec{b}) = 0_{V} \Rightarrow \vec{a} - \vec{b} \in \textsf{Kern}(f) \Rightarrow \vec{a} = \vec{b} $$
+> 
+> Somit folgt schon, dass $f$ injektiv ist.
 
 ### Bild einer linearen Abbildung
 Sei $f:U \to V$  linear dann bezeichnen wir das Bild der Abbildung als $\textsf{Im}(f) := \left\lbrace f(u) \in V: u \in U \right\rbrace$. Das Bild von $f$ ein Untervektorraum von $V$.
 
-### Beweis
-Seien $\vec{x},\vec{y} \in \textsf{Bild}(f)$, dann gibt es $\vec{u},\vec{v} \in U$ mit $f(\vec{u}) = \vec{x}$ und $f(\vec{v}) = \vec{y}$. Sei weiter $\lambda \in \mathbb{R}$, dann gilt 
-
-$$
-\lambda \cdot \vec{x} + \vec{y} = \lambda \cdot f(\vec{u}) + f(\vec{v}) =  f(\lambda \cdot \vec{u}) + f(\vec{v}) =f(\lambda \cdot \vec{u} + \vec{v}).
-$$
-
-Somit besitzt $\lambda \cdot \vec{x} + \vec{y}$ ein Urbild unter $f$ und liegt somit im Bild von $f$.
+> Seien $\vec{x},\vec{y} \in \textsf{Bild}(f)$, dann gibt es $\vec{u},\vec{v} \in U$ mit $f(\vec{u}) = \vec{x}$ und $f(\vec{v}) = \vec{y}$. Sei weiter $\lambda \in \mathbb{R}$, dann gilt 
+> 
+> $$ \lambda \cdot \vec{x} + \vec{y} = \lambda \cdot f(\vec{u}) + f(\vec{v}) =  f(\lambda \cdot \vec{u}) + f(\vec{v}) =f(\lambda \cdot \vec{u} + \vec{v}) $$
+> 
+> Somit besitzt $\lambda \cdot \vec{x} + \vec{y}$ ein Urbild unter $f$ und liegt somit im Bild von $f$.
 
 ### Kriterium für Surjektivität
 Sei $f:U \to V$ eine lineare Abbildung. Dann ist $f$ genau dann surjektiv, wenn die Dimension des Bildes von $f$ gleich der Dimension von $V$ ist
@@ -151,23 +138,18 @@ $$
 f  \textsf{ ist surjektiv} \Leftrightarrow \dim(\textsf{Bild}(f)) = \dim(V)
 $$
 
-### Beweis
-Wir müssen wieder zwei Richtungen zeigen. 
-* Sei $f$ surjektiv, dann besitzt jedes $v \in V$ ein Urbild in $U$ 
-
-$$
-\textsf{Bild}(f)= \{ v \in V: \exists u \in U: f(u) = v \} = U
-$$
-
-da $f$ surjektiv ist, sind die Mengen und damit auch die Dimensionen gleich
-
-* Sei nun $\dim(\textsf{Bild}(f)) = \dim(V) = \rot{n}$, dann gibt es für jeden Vektor 
-
-$$
-f(u) = f \left( \sum_{i=1}^{\rot{n}} \lambda_{i} u_{i} \right) = \sum_{i=1}^{\rot{n}} \lambda_{i} f(u_{i}) = \sum_{i=1}^{\rot{n}} \lambda_{i} v_{i} = v
-$$
-
-Somit gibt es für jeden Vektor $v$ genau ein Urbild und $f$ ist surjektiv.
+> Wir müssen wieder zwei Richtungen zeigen. 
+> * Sei $f$ surjektiv, dann besitzt jedes $v \in V$ ein Urbild in $U$ 
+> 
+> $$ \textsf{Bild}(f)= \{ v \in V: \exists u \in U: f(u) = v \} = U $$
+> 
+> da $f$ surjektiv ist, sind die Mengen und damit auch die Dimensionen gleich
+> 
+> * Sei nun $\dim(\textsf{Bild}(f)) = \dim(V) = \rot{n}$, dann gibt es für jeden Vektor 
+> 
+> $$ f(u) = f \left( \sum_{i=1}^{\rot{n}} \lambda_{i} u_{i} \right) = \sum_{i=1}^{\rot{n}} \lambda_{i} f(u_{i}) = \sum_{i=1}^{\rot{n}} \lambda_{i} v_{i} = v $$
+> 
+> Somit gibt es für jeden Vektor $v$ genau ein Urbild und $f$ ist surjektiv.
 
 ### Dimensionsformel
 Sei $f:U \to V$ linear, dann gilt
