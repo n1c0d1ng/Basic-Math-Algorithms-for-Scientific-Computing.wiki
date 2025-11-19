@@ -1,24 +1,20 @@
 # Inhaltsverzeichnis
 
-- [Grundlagen](#grundlagen)
+- [Vektorräume und lineare Abbildungen](#vektorräume-und-lineare-abbildungen)
 - [Matrizen und lineare Gleichungssysteme](#matrizen-und-lineare-gleichungssysteme)
 - [Iterative Lösungsverfahren](#iterative-lösungsverfahren)
 - [QR Algorithmus](#QR-Algorithmus)
 - [Eigenwertproblem](#eigenwertproblem)
 
-# Grundlagen
-
-***
-
-## Vektorraum
+# Vektorräume und lineare Abbildungen
 
 Die Menge der Vektoren $V$ zusammen mit der Verknüpfung $+$ und $\cdot$ über dem Körper $\mathbb{R}$ bildet einen Vektorraum, falls 
 
-### Axiome der Vektoraddition $+:V \times V \to V$ gilt 
- * Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
- * Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
- * Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
- * Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
+* Axiome der Vektoraddition $+:V \times V \to V$ gilt 
+ 1.  Kommutativität $\textbf{v}+ \textbf{w} = \textbf{w}+ \textbf{v}$ für alle $\textbf{v},\textbf{w} \in V$
+ 2. Assoziativität $\textbf{z}+ (\textbf{v}+\textbf{w}) = (\textbf{z}+\textbf{v}) + \textbf{w}$ für alle $\textbf{v},\textbf{w},\textbf{z} \in V$
+ 3. Existenz neutrales Element $\textbf{v}+\textbf{0}_{V} = \textbf{v}$ für jedes $\textbf{v} \in V$
+ 4. Existenz inverses Element $\textbf{v} + (-\textbf{v}) = \textbf{0}_{V}$
 
 ### Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$ gilt
  * Distributivität für Skalare $(a+b) \cdot \textbf{v} = a \cdot \textbf{v}+ b \cdot \textbf{v}$
