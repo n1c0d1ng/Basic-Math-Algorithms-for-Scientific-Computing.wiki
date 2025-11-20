@@ -24,7 +24,7 @@ Axiome der skalaren Multiplikation $\cdot: \mathbb{R} \times V \to V$
 
 für alle $\textbf{v},\textbf{w},\textbf{z} \in V$ und alle $a,b \in \mathbb{R}$ gilt.
 
-### Euklidischer Vektorraum$
+### Euklidischer Vektorraum
 
 Seien $\vec{v}, \vec{u} \in \mathbb{R}^{n}$, so identifizieren wir diese Elemente durch ein Tupel von Elementen aus $\mathbb{R}$
 
@@ -160,7 +160,88 @@ $$
 
 # Matrizen und lineare Gleichungssysteme
 
+```cpp
+#include <vector>
+
+class Matrix {
+    int rows;
+    int cols;
+    std::vector<std::vector<double>> data;
+
+    public:
+    Matrix(int m, int n):
+        // Initialisierungsliste
+        rows(m),
+        cols(n), 
+        data(m, std::vector<double>(n)) 
+        {
+        // Initialisierung der Matrix mit Nullen
+    }
+};
+```
+
+###  Matrizenprodukt
+Seien $A \in  \mathbb{R}^{{\color{blue}n} \times {\color{red}m}}$ und $B \in \mathbb{R}^{{\color{red}m} \times {\color{green}p}}$. Das Produkt $A \cdot B \in \mathbb{R}^{{\color{blue}n} \times {\color{green}p}}$ berechnet sich nach der folgenden Formel
+
+$$
+(A \cdot B)_{{\color{blue}i}{\color{green}j}} = \sum_{k=1}^{{\color{red}m}} a_{{\color{blue}i}k} \cdot b_{k{\color{green}j}}
+$$
+
+```cpp
+Matrix Matrix::Multiply(const Matrix& other) const {
+    if (cols != other.rows) {
+        std::cout<< "Das Matrizenprodukt existiert nicht.\n";
+    }
+    Matrix result(rows, other.cols);
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < other.cols; ++j) {
+            for (int k = 0; k < cols; ++k) {
+                result.data[i][j] += data[i][k] * other.data[k][j];
+            }
+        }
+    }
+    return result;
+}
+```
+
+Die Transponierte des Produktes berechnet sich zu $(A \cdot B)^{T} = B^{T} \cdot A^{T}$.
+
+### Hauptsatz über lineare Abbildungen
+Sei $f:\mathbb{R}^{m} \to \mathbb{R}^{n}$ eine lineare Abbildung, dann existiert eine Matrix $A \in \mathbb{R}^{n \times m}$ so, dass die Beziehung 
+
+$$
+f(\textbf{u}) = \textbf{v} \Leftrightarrow A \cdot \textbf{u} = \textbf{v} 
+$$
+
+gilt. Wir bezeichnen die Matrix $A$ auch als darstellende Matrix der linearen Abbildung $f$. Umgekehrt können wir jede Matrix $A$ als lineare Abbildung auffassen. 
+
 ## Gaußsches Eliminationsverfahren
+
+Sei $A \textbf{x} = \textbf{b}$ ein lineares Gleichungssystem. Die folgenden Umformungenschritte verändern die Lösungsmenge des Gleichungssystems nicht
+
+
+*  Vertauschung von Zeilen und Spalten 
+*  Multiplikation einer Zeile oder Spalte mit einer Zahl $\lambda \neq 0$
+*  Addition einer Zeile mit dem vielfachen einer anderen Zeile  
+
+```text
+Matrix $A = (a_{ij}) = (a_{ij}^{(1)}) \in \mathbb{R}^{m \times n}$ und Vektor $\textbf{b} =(b_{i}) =(b_{i}^{(1)}) \in \mathbb{R}^{n}$ \ \\
+
+Setze $k=1$
+
+Wähle ein Pivotelement, d.h. ein $a_{ij}^{(k)} \neq 0$, $i \in \{ k,\ldots,m \}$, $j \in \{ k,\ldots,n \}$. Ist dies nicht möglich, weil alle $a_{ij}^{(k)} = 0$ sind oder $k>\min(m,n)$, so bricht das Verfahren ab. 
+
+Tausche die Zeilen und Spalten der Matrix so, dass das Pivotelement nun gleich $a_{kk}^{(k)}$ ist, d.h. tausche die $i-$te mit der $k-$ten Zeile und die $j-$te mit der $k-$ten Spalte. 
+
+Für $i = k+1, k+2, \ldots, m$ setze
+
+$$
+a_{ij}^{(k+1)} \leftarrow a_{ij}^{(k)} - \frac{a_{ik}^{(k)}}{a_{kk}^{(k)}} \cdot a_{kj}^{(k)} \quad j =k,\ldots, n \\
+b_{i}^{(k+1)}  \leftarrow b_{i}^{(k)} -  \frac{a_{ik}^{(kk)}}{a_{kk}^{(k)}} \cdot b_{k}^{(k)}
+$$
+
+Setze $k = k+1$ und gehe zu Schritt 2
+```
 
 # Iterative Lösungsverfahren
 
@@ -178,3 +259,5 @@ $$
 
 ## QR-Iteration
 
+
+***
