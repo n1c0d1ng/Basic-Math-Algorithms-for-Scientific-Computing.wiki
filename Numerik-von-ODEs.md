@@ -232,6 +232,13 @@ $$
 > $$
 
 # Anfangswertprobleme
+ 
+[[Gradientenverfahren]]
+
+[Least Squares in Gradientenverfahren](/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/wiki/Gradientenverfahren#least-squares)
+
+
+
 
 ## Euler-Verfahren
 
