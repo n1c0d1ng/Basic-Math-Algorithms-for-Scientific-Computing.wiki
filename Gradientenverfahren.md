@@ -6,7 +6,7 @@
 
 # Mathematische Formulierung
 Die Grundlagen finden sich im Abschnitt zu 
-[Optimierungsprobleme](/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/wiki/Gradientenverfahren#least-squares)
+[Optimierungsprobleme](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/wiki/Newton-Verfahren#optimierungsprobleme).
 Wir formulieren das Abstiegsverfahren
 
 $$
