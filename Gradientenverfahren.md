@@ -5,6 +5,8 @@
 - [Numerische Beispiele](#numerische-beispiele)
 
 # Mathematische Formulierung
+Die Grundlagen finden sich im Abschnitt zu 
+[Optimierungsprobleme](/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/wiki/Gradientenverfahren#least-squares)
 Wir formulieren das Abstiegsverfahren
 
 $$
