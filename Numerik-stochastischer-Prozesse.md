@@ -1,16 +1,44 @@
 # Inhaltsverzeichnis
 
-- [Mathematische Formulierung](#mathematische-formulierung)
+- [Brownsche Bewegung](#brownsche-bewegung)
 - [Spezielle SDEs](#spezielle-sdes)
 - [Simulation von SDEs](#simulation-von-sdes)
 - [Parameterschätzung bei SDEs](#parameterschätzung-bei-sdes)
 
 
-# Mathematische Grundlagen
+# Brownsche Bewegung
 
-## Brownsche Bewegung
+Eine Brownsche Bewegung $(W_t)_{t \ge 0}$ ist ein stochastischer Prozess mit folgenden Eigenschaften:
 
-## Stochastische Integration
+*  $W_0 = 0$ fast sicher.
+*  Für $0 \leq t_0 < t_1 < \dots < t_n$ sind die Zuwächse $W_{t_1} - W_{t_0},\; W_{t_2} - W_{t_1},\; \dots,\; W_{t_n} - W_{t_{n-1}}$ unabhängig.
+*  Für $s > 0$ gilt $W_{t} - W_s \sim \mathcal{N}(0,t- s)$
+*  Mit Wahrscheinlichkeit $1$ ist $t \mapsto W_t(\omega)$ stetig und nicht differenzierbar
+
+### Quadratische Variation
+
+Für einen Prozess $X_t$ auf dem Intervall $[0,T]$ ist die quadratische Variation definiert als:
+
+$$
+[X]_T := \lim_{n \to \infty} \sum_{i=0}^{n-1} \left( X_{t_{i+1}} - X_{t_i} \right)^2 , \quad 0 = t_0 < t_1 < \dots < t_n = T
+$$
+
+> Sei $f:[0,T] \to \mathbb{R}$ differenzierbar und deterministisch
+> 
+> $$
+> \sum_{i=0}^{n-1} \left( \underbrace{f(t_{i+1}) -f(t_i)}_{f'(s_i) (t_{i+1} -t_i)} \right)^2 \leq \max_{s \in (0,T)} f'(s)^2 \cdot \sum_{i=0}^{n-1} >\left( \underbrace{ t_{i+1} -t_i}_{= \frac{T}{n}} \right)^2 = f'(s)^2 \cdot n \cdot \frac{T^2}{n^2} \rightarrow 0
+> $$
+
+Für die Quadratische Variation der Brownschen Bewegung gilt $[W_T]_T = T$ und wir schreiben $(dW_t)^2 = dt$.
+
+> Es gilt mit dem Gesetz der großen Zahlen:
+> 
+> $$
+> \sum_{i=0}^{n-1} \left( \underbrace{W_{\frac{(i+1)T}{n}} - W_{\frac{iT}{n}}}_{X_i \thicksim \textsf{N}\left(0, \frac{T}{n} \right)} \right)^2 =
+> \sum_{i=0}^{n-1} \underbrace{X_i^2}_{Y_i} = n \cdot \left( \frac{1}{n} \sum_{i=0}^{n-1} Y_i \right) \rightarrow n \cdot \underbrace{\textsf{E}[Y_i]}_{\frac{T}{n}} = T
+> $$
+
+# Stochastische Integration
 
 ### Ito-Isommetrie
 
@@ -127,7 +155,7 @@ $$
 > $$
 > \begin{align*}
 > df(t,X_t) 
-> &= f_{t} + {\color{green}\mu}(t,X_t)  f_{x}  dt  + {\color{red}\sigma}(t,W_t) f_{x} \mathrm{d}W_{t} \\
+> &= f_{t} + \left[ {\color{green}\mu}(t,X_t)  f_{x} + \frac{1}{2} {\color{red}\sigma}(t,X_t) f_{xx} \right] dt  + {\color{red}\sigma}(t,X_t) f_{x} \mathrm{d}W_{t} \\
 > d \log(X_t)
 > &=
 > \left[{\color{green}a(t) X(t)} \cdot \frac{1}{X_t} + \frac{1}{2} ({\color{red}b(t)X(t)})^2 \cdot \left(- \frac{1}{X_t^2} \right) \right] dt + {\color{red}b(t)X(t)} \cdot \frac{1}{X_t} dW_t \\
