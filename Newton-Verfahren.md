@@ -128,10 +128,14 @@ Zu $F:\mathbb{R}^n \to \mathbb{R}^{n}$ differenzierbar berechnen wir die Lösung
 Sei $f:\mathbb{R}^n \to \mathbb{R}$ zweimal differenzierbar mit $\nabla f:\mathbb{R}^n \to \mathbb{R}^n$, dann gilt für die Lösung des Minimierungsproblems das notwendige Kriterium 1. Ordnung 
 
 $$
-\min_x f(x) \Rightarrow \nabla f(x) = 0
+\min_x f(x) \Rightarrow F(x):= \nabla f(x) = 0 \Rightarrow D_F = H_f 
 $$
 
+Die Newton-Iteration zur Lösung des Minimierungsproblems ist gegeben durch sukzessives lösen linearer Gleichungssysteme
 
+$$
+-H_{f}^{-1} (x_k) \nabla f(x_k) = d_k \Leftrightarrow H_{f}(x_k) d_k = - \nabla f(x_k), \quad x_{k+1} = x_k + d_k
+$$
 
 ## Newtonartige Verfahren 
 
