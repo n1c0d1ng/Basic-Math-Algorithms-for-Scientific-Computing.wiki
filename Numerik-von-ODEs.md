@@ -1,12 +1,11 @@
 # Inhaltsverzeichnis
 
-- [Mathematische Formulierung](#mathematische-formulierung)
+- [Gewöhnliche Differentialgleichungen](#gewöhnliche-differentialgleichungen)
 - [Anfangswertprobleme](#Anfangswertprobleme)
 - [Randwertprobleme](#randwertprobleme)
 - [Numerische Beispiele](#numerische-beispiele)
 
 # Gewöhnliche Differentialgleichungen
-
 
 ## Gleichungen 1. Ordnung
 
@@ -72,115 +71,95 @@ Wir bezeichnen die Gleichung als linear, falls gilt $x''(t) = p(t) x'(t) + q(t) 
 
 ### Autonome Gleichungen
 
-Wir bezeichnen die lineare Gleichung $x''(t) = f(x(t),x'(t)) = p x'(t) + q x(t) + r \quad p,q, r \in \mathbb{R}$ als autonome Gleichung.
+Wir bezeichnen die lineare Gleichung $x''(t) = f(x(t),x'(t)) = p x'(t) + q x(t) + r \quad p,q, r \in \mathbb{R}$ als autonome. d.h. nicht explizit von $t$ abhängige, Gleichung. 
 
-
-Die Lösung der homogenen Gleichung
-
-$$
-\begin{align*}
-x''(t) - p x'(t) - q x(t) = 0
-\end{align*}
-$$
-
-ist gegeben durch
+* Die Lösung der homogenen Gleichung ist gegeben durch den Exponentialansatz $x(t) = \exp(\lambda \cdot t),$ $\lambda \in \mathbb{C}$
 
 $$
-\begin{align*}
-\lambda^2  - &p \lambda - q = 0 \Rightarrow \lambda_{\rot{1},\blau{2}} = \frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 +q} \\
-x(t) &= 
-C_{1} \cdot  \rot{e^{\lambda_{1} \cdot t}} + C_{2} \cdot \left[ \underbrace{\blau{e^{\lambda_{2} \cdot t}}}_{\textsf{falls } \lambda_1 \neq \lambda_2} + \underbrace{\blau{t \cdot e^{\lambda_{2} \cdot t}}}_{\textsf{falls } \lambda_1 = \lambda_2} \right]
-\end{align*}
+x''(t) - p x'(t) - q x(t) = 0 
+\Rightarrow 
+x(t) = C_{1} \cdot  {\color{red}e^{\lambda_{1} \cdot t}} + C_{2} \cdot \left[ \underbrace{{\color{blue}t \cdot e^{\lambda_{2} \cdot t}}}_{\textsf{falls } \lambda_1 \neq \lambda_2} + \underbrace{{\color{blue}t \cdot e^{\lambda_{2} \cdot t}}}_{\textsf{falls } \lambda_1 = \lambda_2} \right]
+\qquad \lambda^2  - p \lambda - q = 0 \Rightarrow \lambda_{{\color{red}1},{\color{blue}2}} = \frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 +q}
 $$
 
-Seien $\rot{x_1}, \blau{x_2}$ die Lösungen der homogenen Gleichung, dann ist die Lösung der inhomogenen Gleichung
+* Seien ${\color{red}x_1}, {\color{blue}x_2}$ die Lösungen der homogenen Gleichung, dann ist die Lösung der inhomogenen Gleichung gegeben durch:
 
 $$
-\begin{align*}
-x''(t) - p x'(t) - q x(t) = \dunkelgelb{r(t)}
-\end{align*}
+x''(t) - p x'(t) - q x(t) = {\color{greed}r(t)} \Rightarrow x(t) 
+= C_1 {\color{red}x_1}(t) + C_2 {\color{blue}x_2}(t) + {\color{red}x_1}(t) \cdot \int \frac{-x_{2}(t) \cdot {\color{greed}r(t)}}{W(t)} dt + {\color{blue}x_2}(t) \int \frac{x_{1}(t) \cdot {\color{greed}r(t)}}{W(t)} dt
 $$
 
-gegeben durch 
+Hierbei bezeichnet $W(t)$ die Wronski Determinante 
 
 $$
-\begin{align*}
-x(t) 
-&= C_1 \rot{x_1}(t) + C_2 \blau{x_2}(t) + \rot{x_{1}}(t) \cdot \int \frac{-x_{2}(t) \cdot \dunkelgelb{r(t)}}{W(t)} \dt + \blau{x_{2}}(t) \int \frac{x_{1}(t) \cdot \dunkelgelb{r(t)}}{W(t)} \dt \\
-W(t) 
-&= x_{1}(t)x_{2}'(t) - x_{2}(t)x_{1}'(t)
-\end{align*}
+W(t) = \det 
+\begin{bmatrix} 
+x_1 & x_2 \\ 
+x_1' & x_2' 
+\end{bmatrix} = x_{1}(t)x_{2}'(t) - x_{2}(t)x_{1}'(t)
 $$
+
+***
 
 ### Reduzierbare Gleichungen
 
 Wir bezeichnen die lineare Gleichung $x''(t) = f(t,x'(t)) = p(t) x'(t)  + r(t)$ als reduzierbare Gleichung. 
-Die Lösung der Gleichung
+
+* Mit der Substitution $y(t) = x'(t)$ gilt:
 
 $$
-x''(t) = p(t) x'(t)  + r(t), \quad x(t_0) = x_0, x'(t_0) = y_0
+x''(t) = p(t) x'(t)  + r(t) \Rightarrow y'(t) = p(t)y(t) + r(t) \Rightarrow y(t) = y(t_0) e^{P(t)}  + e^{P(t)} \int_{t_0}^t e^{-{P}(s)} \cdot r(s) ds \qquad  P(t) = \int_{t_0}^t p(s) ds 
 $$
 
-ist gegeben durch die Substitution $y(t) = x'(t)$
+* Einsetzen in $y(t) = x'(t)$ liefert
 
 $$
-\begin{align*}
-y'(t) &= \lila{p}(t)y(t) + r(t) \Rightarrow 
-y(t) = y_0 e^{\lila{P}(t)}  + e^{\lila{P}(t)} \int_{t_0}^t e^{-\lila{P}(s)} \cdot r(s) \ds \\
-x'(t) &= y(t) \Rightarrow 
-x(t) = x_0 + \int_{t_0}^t y(s) \ds
-\end{align*}
+x(t) = x(t_0) + \int_{t_0}^t y(s) ds = x(t_0) + \int_{t_0}^t \left[ y(t_0) e^{P(s)}  + e^{P(s)} \int_{t_0}^s e^{-{P}(u)} \cdot r(u) du \right] ds
 $$
 
 ### Variationsprobleme
 
-Wir bezeichnen die lineare Gleichung $x''(t) = f(t,x(t)) = q(t) x(t) + r(t)$ als konservative Gleichung. Die Lösung ist die Lösung des Optimierungsproblems
-
-$$
-x(t) = argmin_{x} \int_{t_0}^{t_f} \frac{1}{2} x'(t)^2 - \frac{1}{2}q(t)x(t)^2 + r(t)x(t) dt 
-$$
-
 Sei $J:C^{2}([a,b])  \to \mathbb{R}$ ein Funktional ($C^{2}([t_0,t_f])$ ist der Raum der zweimal differenzierbaren Funktionen) 
 
 $$
-J[x(t)] =  \int_{t_0}^{t_f} F(t,x(t),x'(t)) \dt 
+J[x(t)] = \int_{t_0}^{t_f} L(t,x(t),x'(t)) dt 
 $$
 
-Sei $x^*(t)$ die Funktion die das Funktional $J$ minimiert
-
-$$
-x^* (t) = \textsf{argmin } J[x(t)] 
-$$
-
-dann bezeichnen wir $x^*$ als Minimum von $J$.
-
-
-$$
-J[x(t)] = \int_{t_0}^{t_f} L(t,x(t),x'(t)) \mathrm{d}t
-$$
-
-weiter besitzt $J$ ein Extremum in $x^*$ so erfüllt es die folgende Gleichung
+Sei $x$ ein Minimum vom Funktional $J$, dann gilt die Euler-Lagrange-Gleichung:
 
 $$
 \nabla J[x(t)] = \frac{\partial L}{\partial x} - \frac{\mathrm{d}}{\mathrm{d}t} \frac{\partial L}{\partial x'} = 0
 $$
 
+Wir bezeichnen die lineare Gleichung $x''(t) = f(t,x(t)) = q(t) x(t) + r(t)$ als konservative Gleichung. Die Lösung ist gegeben durch
+
+$$
+x(t) = argmin_{x} \int_{t_0}^{t_f} \frac{1}{2} x'(t)^2 + \frac{1}{2}q(t)x(t)^2 + r(t)x(t) dt 
+$$
+
+> Sei dazu $L(t,x,x') = \frac{1}{2} x'(t)^2 + \frac{1}{2}q(t)x(t)^2 + r(t)x(t)$ dann gilt 
+> 
+> $$
+> \frac{\partial L}{\partial x} = q(t)x(t) + r(t) \quad \frac{\partial L}{\partial x'} = x'(t) \Rightarrow - \frac{\mathrm{d}}{\mathrm{d}t} \frac{\partial L}{\partial x'} = - \frac{\mathrm{d}}{\mathrm{d}t} x'(t) = -x''(t) \Rightarrow \nabla J[x(t)] = -x''(t) + q(t)x(t) + r(t) = 0
+> $$
+
 ### Nichtlineare Gleichungen
 
-Wir betrachten die autonome Gleichung
+Als Exkurs betrachten wir die autonome und trennbare Gleichung
 
 $$
-x''(t) = f(x(t),x'(t)) = f_1(\hellblau{x}(t)) \cdot f_2 (\dunkelgelb{x'}(t))
+x''(t) = f(x(t),x'(t)) = f_1(x(t)) \cdot f_2 (x'(t))
 $$
 
-dann gilt mit $x'(t) = z(x(t))$  
+dann gilt mit dem Ansatz $x'(t) = z(x(t))$  
+
+
+
 
 $$
-\begin{align*}
-\underbrace{\frac{\mathrm{d}z}{\dx} \cdot \rot{\frac{\mathrm{d}x}{\dt}}}_{\frac{\mathrm{d}}{\dt} z(x(t))} &= \underbrace{f_1(x(t)) \cdot f_2 (\gruen{x'(t)})}_{f(x(t),x'(t))}   
+\frac{\mathrm{d}}{dt} z(x(t)) = \frac{\mathrm{d}z}{dx} \cdot {\color{red}x'(t)} = \underbrace{f_1(x(t)) \cdot f_2 ({\color{green}x'(t)})}_{x''(t)}   
 \Rightarrow 
-\int \frac{\rot{z}}{f_2 (\gruen{z})} \dz = \int f_1 (x) \dx
-\end{align*}
+\int \frac{{\color{red}z}}{f_2 ({\color{green}z})} dz = \int f_1 (x) dx
 $$
 
 
@@ -190,23 +169,16 @@ $$
 > x''(t) = - \frac{1}{5} \cdot \frac{x'(t)^{2}}{x(t)}, \quad x(0) =x'(0) = 1
 > $$
 > 
-> Durch die Substitution $z(x(t)) =x'(t)$ erhalten wir 
+> Durch die Substitution $z(x(t)) = x'(t)$ erhalten wir 
 > 
 > $$
-> \begin{align*}
-> z'(x(t)) \cdot x'(t) 	&=  - \frac{1}{5} \cdot \frac{z(x(t))^{2}}{x(t)} \\
-> \frac{\dz}{\dx} \cdot z	&= - \frac{1}{5} \cdot \frac{z^2}{x} \Rightarrow \frac{1}{z} \dz = -\frac{1}{5} \cdot \frac{1}{x} \dx
-> \end{align*}
+> x''(t) = \frac{\mathrm{d}z}{dx} \cdot {\color{red}x'(t)} = - \frac{1}{5} \cdot \frac{z^2}{x} \Rightarrow \int \frac{{\color{red}z}}{z^2} dz = \int -\frac{1}{5} \cdot \frac{1}{x} dx
 > $$
 > 
-> Integration der Gleichung  liefert
+> Berechnung des Integrals liefert
 > 
 > $$
-> \begin{align*}
-> \int \frac{1}{z} \dz 	&= \int -\frac{1}{5} \cdot \frac{1}{x} \dx \\
-> \log(z) 				&= -\frac{1}{5} \log(x) + C \\
-> z						&= \rot{K} \cdot \left(x^{-\frac{1}{5}} \right) \quad \rot{K = e^C}
-> \end{align*}
+> \int \frac{1}{z} dz = \int -\frac{1}{5} \cdot \frac{1}{x} dx \Rightarrow \log(z) =  -\frac{1}{5} \log(x) + C \Rightarrow z = K \cdot \left(x^{-\frac{1}{5}} \right)
 > $$
 > 
 > Auswertung im Punkt $t=0$ mit $z(x(0) = 1) = x'(0) = 1$
@@ -218,11 +190,7 @@ $$
 > Integration  $z(x(t)) = x'(t) = x(t)^{-\frac{1}{5}}$ liefert
 > 
 > $$
-> \begin{align*}
-> \int x^{\frac{1}{5}} \dx 			&= \int 1 \dt \\
-> \frac{5}{6} \cdot x^{\frac{6}{5}} 	&= t + C \\
-> x(t)								&= \left( \frac{6}{5} \cdot t + \frac{6}{5} \cdot C \right)^{\frac{5}{6}}
-> \end{align*}
+> \int x^{\frac{1}{5}} dx = \int 1 dt \Rightarrow \frac{5}{6} \cdot x^{\frac{6}{5}} = t + C \Leftrightarrow x(t) = \left( \frac{6}{5} \cdot t + \frac{6}{5} \cdot C \right)^{\frac{5}{6}}
 > $$
 > 
 > Auswertung in $t=0$ mit $x(0) = 1$
