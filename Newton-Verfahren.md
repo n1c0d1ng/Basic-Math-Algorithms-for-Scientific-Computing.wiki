@@ -125,7 +125,7 @@ Zu $F:\mathbb{R}^n \to \mathbb{R}^{n}$ differenzierbar berechnen wir die Lösung
 
 # Lösung von Optimierungsproblemen
 
-Sei $f:\mathbb{R}^n \to \mathbb{R}$ zweimal differenzierbar mit $\nabla f:\mathbb{R}^n \to \mathbb{R}^n$, dann gilt für die Lösung des Minimierungsproblems das notwendige Kriterium 1. Ordnung 
+Sei $f:\mathbb{R}^n \to \mathbb{R}$ zweimal differenzierbar mit $\nabla f:\mathbb{R}^n \to \mathbb{R}^n$, dann gilt für die Lösung des Minimierungsproblems
 
 $$
 \min_x f(x) \Rightarrow F(x):= \nabla f(x) = 0 \Rightarrow D_F = H_f 
@@ -136,6 +136,71 @@ Die Newton-Iteration zur Lösung des Minimierungsproblems ist gegeben durch sukz
 $$
 -H_{f}^{-1} (x_k) \nabla f(x_k) = d_k \Leftrightarrow H_{f}(x_k) d_k = - \nabla f(x_k), \quad x_{k+1} = x_k + d_k
 $$
+
+### CG-Verfahren
+
+Ausgehend auf dem [[Gradientenverfahren]] betrachten wir das Minimierungsproblem
+
+$$
+\min_x f(x) = \min_x \frac{1}{2} x^T A x - b^T x \Leftrightarrow Ax = b 
+$$
+
+für eine symmetrische und positiv definite Matrix $A \in \mathbb{R}^{n \times n}$.
+
+> Für den Gradientenschritt gilt
+> 
+> $$
+> x_{k+1} = x_k + \alpha_k \cdot d_k , \qquad d_k = - \nabla f(x_k) = - Ax_k + b \Rightarrow r_k := b - A x_k
+> $$
+> 
+> Auswertung der Funktion im Punkt $x_{k+1} = x_k + \alpha_k \cdot d_k$:
+> 
+> $$
+> f(x_k + \alpha_k \cdot d_k) = \frac{1}{2}  \langle x_k + \alpha_k \cdot d_k , A (x_k + \alpha_k \cdot d_k)  \rangle  -  \langle b, x_k + \alpha_k \cdot d_k \rangle 
+> = \frac{1}{2} \langle x_k, A x_k  \rangle +  \frac{\alpha_k^2}{2} \cdot \langle d_k , A d_k \rangle +  \alpha_k \langle x_k  , A d_k \rangle -  \langle b, x_k \rangle - \alpha_k \cdot  \langle b, d_k \rangle
+> $$
+> 
+> Ableiten bzgl. $\alpha_k$ und $ setzen liefert mit $A x_k - b = -r_k$
+> 
+> $$
+> 0 = \frac{d}{d \alpha_k} f(x_k + \alpha_k \cdot d_k) = \alpha_k \cdot \langle d_k , A d_k \rangle + \underbrace{\langle d_k , A x_k \rangle - \langle d_k , b \rangle}_{\langle d_k , A x_k - b \rangle} 
+> \Rightarrow {\color{red}\alpha_k = \frac{\langle d_k, r_k \rangle}{\langle d_k , A d_k \rangle}}
+> $$
+> 
+> Wir wählen $d_{k+1} \in \text{span} \lbrace r_{k+1} , d_{k} \rbrace$ und $\langle d_{k+1}, A d_k \rangle = 0$ und erhalten
+> 
+> $$
+> d_{k+1} = r_{k+1} + \beta_k \cdot d_{k} \Rightarrow  0 = \langle r_{k+1} + \beta_k \cdot d_{k}, A d_k \rangle = 
+> \langle r_{k+1}, A d_k \rangle + \beta_k \cdot  \langle d_{k}, A d_k \rangle
+> \Rightarrow {\color{red}\beta_k = - \frac{\langle r_{k+1}, A d_k \rangle}{ \langle d_{k}, A d_k \rangle}}
+> $$
+> 
+> Für das Residuum $r_k = b - Ax_k$ berechnen wir die Rekursionsformel: 
+> 
+> $$
+> r_{k+1}= b - A x_{k+1} = b - A (x_k + \alpha_k d_k) = \underbrace{b - Ax_k}_{r_k} - \alpha_k A d_k \Rightarrow  {\color{red}r_{k+1}= r_k - \alpha_k A d_k} 
+> $$
+
+Der Algorithmus lässt sich somit formulieren durch: 
+
+1. Startpunkt: $x_0 = 0$, $r_0 = b - A x_0$ $d_0 = r_0$
+2. Update der Lösung: ${\color{green}q_k= A d_k}$
+
+$$
+x_{k+1} = x_k + \alpha_k \cdot d_k \quad \alpha_k = \frac{\langle d_k, r_k \rangle}{\langle d_k , {\color{green}q_k} \rangle} 
+$$ 
+ 
+3. Update des Residuums:
+ 
+$$
+r_{k+1}= r_k - \alpha_k {\color{green}q_k}
+$$
+
+4. Neue Abstiegsrichtung berechnen
+
+$$
+d_{k+1} = r_{k+1} + \beta_k \cdot d_k \qquad  \beta_k = - \frac{\langle r_{k+1}, {\color{green}q_k} \rangle}{ \langle d_{k}, {\color{green}q_k} \rangle}
+$$ 
 
 ## Newtonartige Verfahren 
 
