@@ -9,7 +9,7 @@
 Sei $F:\mathbb{R}^{n} \to \mathbb{R}^{m}$ eine Funktion, man sagt $F$ ist differenzierbar im Punkt $a \in \mathbb{R}^{n}$, wenn es eine lineare Abbildung $L:\mathbb{R}^{n} \to \mathbb{R}^{m}$ gibt sodass gilt: 
 
 $$
-\lim_{h \to 0} \frac{\lVert F(a+h) - F(a) - L(h) \rVert}{\lVert h \rVert} = 0
+\lim_{\lVert h \rVert \to 0} \frac{\lVert F(a+h) - F(a) - L(h) \rVert}{\lVert h \rVert} = 0
 $$
 
 Die lineare Abbildung $L:\mathbb{R}^{n} \to \mathbb{R}^{m}$ wird durch die Jacobi-Matrix $D_F:\mathbb{R}^{n} \to :\mathbb{R}^{m \times n}$ dargestellt 
@@ -17,9 +17,10 @@ Die lineare Abbildung $L:\mathbb{R}^{n} \to \mathbb{R}^{m}$ wird durch die Jacob
 $$
 L(h) =  
 \begin{pmatrix} 
-\frac{\partial F_1}{\partial x_1}(a) &  \cdots & \frac{\partial F_1}{\partial x_n}(a) \\ 
-\vdots & \ddots & \vdots \\
-\frac{\partial F_m}{\partial x_1}(a) &  \cdots &  \frac{\partial F_m}{\partial x_n}(a)
+\frac{\partial F_1}{\partial x_1}(a) &  \frac{\partial F_1}{\partial x_2}(a) & \cdots & \frac{\partial F_1}{\partial x_n}(a) \\ 
+\frac{\partial F_2}{\partial x_1}(a) &  \frac{\partial F_2}{\partial x_2}(a) & \cdots & \frac{\partial F_2}{\partial x_n}(a) \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial F_m}{\partial x_1}(a) &  \frac{\partial F_m}{\partial x_2}(a) & \cdots & \frac{\partial F_m}{\partial x_n}(a)
 \end{pmatrix}
 \cdot h
 = D_F (a) \cdot h 
