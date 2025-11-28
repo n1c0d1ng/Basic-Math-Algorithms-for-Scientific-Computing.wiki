@@ -16,8 +16,33 @@ $$
 mit der Armijo‑Schrittweite $\alpha_j$, die die Armijo‑Bedingung erfüllt
 
 $$
-f(x_k - \alpha_j \nabla f(x_k)) \le f(x_k) - c\,\alpha_j\,\lVert \nabla f(x_k)\rVert
+f(x_k - \alpha_j \nabla f(x_k)) \le f(x_k) - c \cdot \alpha_j\,\lVert \nabla f(x_k)\rVert^2
 $$
+
+> Wir definieren $\varphi(\alpha) := f(x + \alpha \cdot s)$ und bezeichnen $a$ als Abstiegsrichtung in $x$, falls gilt 
+> 
+> $$
+> \varphi'(\alpha) = \nabla f(x + \alpha \cdot s)^T \cdot s |_{\alpha = 0} = \varphi'(0) = \nabla f(x)^T \cdot s < 0
+> $$
+> 
+> Wir suchen die Richtung $s$ des steilsten Abstiegs, d.h. $\min_{\lVert \nabla d \rVert = 1} \nabla f(x)^T \cdot d$ und erhalten als Lösung:
+> 
+> $$
+> |\langle \nabla f(x), d \rangle | \leq \lVert \nabla f(x) \rVert \cdot \underbrace{\lVert d \rVert}_{= 1} = \lVert \nabla f(x) \rVert \Rightarrow \min_{\lVert {\color{red}d} \rVert = 1} \nabla f(x)^T \cdot \left[ {\color{red} - \frac{\nabla f(x)}{\lVert \nabla f(x) \rVert}} \right] = - \lVert \nabla f(x) \rVert 
+> $$
+> 
+> Für die Abstiegsrichtung $s = -\nabla f(x)$ erhalten wir somit
+> 
+> $$
+> \varphi(\alpha):= f \left(x - \alpha \cdot \nabla f(x) \right) \Rightarrow \varphi'(\alpha) = - \nabla f \left(x - \alpha \cdot \nabla f(x) \right)^T \cdot \nabla f(x) \Rightarrow \varphi'(0) =  - \nabla f(x)^T \cdot \nabla f(x)
+> $$
+> 
+> Eine Taylorentwicklung von $\varphi$ liefert die Armijo-Bedingung für ein  < c <1$
+> 
+> $$
+> \varphi(\alpha) = \varphi(0) - \alpha \cdot \varphi'(0) + \mathsf{O}(\alpha^2) \approx f(x) - \alpha \cdot \lVert \nabla f(x_k)\rVert^2 \Rightarrow f \left[ x - \alpha \cdot \nabla f(x) \right] \leq f(x) - c \cdot \alpha \cdot \lVert \nabla f(x_k)\rVert^2
+> $$
+
 
 Ein Template um das Gradientenvefahren an konkreten Funktionen auszuprobieren ist zu finden in [Gradientenverfahren.py](https://github.com/n1c0d1ng/Basic-Math-Algorithms-for-Scientific-Computing/blob/main/Optimization/Gradientenverfahren.py)
 
