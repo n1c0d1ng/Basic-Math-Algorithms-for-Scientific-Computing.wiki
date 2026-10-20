@@ -13,7 +13,7 @@ Hier findest du Dokumentationen, Beispiele und Verweise auf den Repository-Inhal
 
 - [[Numerik von ODEs]]
 
-  Theoreir und Runge-Kutta.
+  Theorie und Runge-Kutta Verfahren.
 
 - [[Gradientenverfahren]]
 
